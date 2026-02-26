@@ -1,0 +1,77 @@
+{
+  "kind": "build_request",
+  "title": "Fix user profile display and improve app visibility",
+  "projectName": "App Bazaar",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "After a user logs in via Internet Identity and completes profile setup, display the logged-in user's name/profile prominently in the Header component (e.g., next to the logout button), so the user can confirm they are recognized by the app.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "My app says user not show",
+          "user ko app show nahi hoti"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After logging in and completing profile setup, the user's display name appears visibly in the header.",
+        "The name persists across page refreshes as long as the session is active.",
+        "If the user is not logged in, no name is shown and only the login button appears."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Ensure that when a user logs in for the first time and submits the ProfileSetupModal, their profile is immediately reflected in the UI without requiring a page reload.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "user not show"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Immediately after profile setup is completed, the user's name appears in the header.",
+        "No manual page reload is required to see the updated profile."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Verify and fix the backend user profile query so that after a profile is created via setUserProfile (or equivalent), the subsequent getMyProfile (or equivalent) call returns the correct user data reliably.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "user not show"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After creating a profile, calling the get profile endpoint returns the stored name and principal.",
+        "The backend does not return null or empty for a profile that was just set."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts or frontend/src/hooks/useActor.ts.",
+    "Do not modify files under frontend/src/components/ui.",
+    "Do not modify frontend/src/main.tsx.",
+    "Keep all Motoko logic within the single backend/main.mo actor."
+  ],
+  "nonGoals": [
+    "Adding new authentication providers beyond Internet Identity.",
+    "Redesigning the overall app layout or theme.",
+    "Adding new payment methods or modifying existing payment flows.",
+    "Building a separate user management admin panel."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

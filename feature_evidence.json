@@ -1,0 +1,49 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-after-a-user-logs-in-via-internet-identity-and-completes-profile-setup-display-the-logged-in-user-s-name-profile-prominently-in-the-header-component-e-g-next-to-the-logout-button-so-the-user-can-confirm-they-are-recognized-by-the-app",
+      "featureTitle": "After a user logs in via Internet Identity and completes profile setup, display the logged-in user's name/profile prominently in the Header component (e.g., next to the logout button), so the user can confirm they are recognized by the app.",
+      "files": [
+        "frontend/src/components/Header.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-that-when-a-user-logs-in-for-the-first-time-and-submits-the-profilesetupmodal-their-profile-is-immediately-reflected-in-the-ui-without-requiring-a-page-reload",
+      "featureTitle": "Ensure that when a user logs in for the first time and submits the ProfileSetupModal, their profile is immediately reflected in the UI without requiring a page reload.",
+      "files": [
+        "frontend/src/components/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

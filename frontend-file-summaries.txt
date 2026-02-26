@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component with improved loading states that distinguish between initialization and profile loading, proper authentication flow with profile setup modal, and admin-specific Stripe setup prompt.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including user profiles, admin checks, CRUD operations for apps, Stripe configuration, payment checkout, admin payment settings (JazzCash/EasyPaisa), payment creation, payment verification, and payment status queries with proper optional parameter handling and state management.",
+  "frontend/src/components/Header.tsx": "Header component that now displays the logged-in user's name and avatar initials in a styled pill next to the logout button, alongside admin controls and authentication button with toast notifications.",
+  "frontend/src/components/Footer.tsx": "Footer component with branding attribution and copyright information.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup that forces an immediate query refetch after saving so the user's name appears in the header without requiring a page reload.",
+  "frontend/src/components/AccessDeniedScreen.tsx": "Error screen component displayed when users lack required permissions.",
+  "frontend/src/components/UploadAppModal.tsx": "Admin-only modal for uploading new apps with image, APK file selection, price input in PKR, and upload progress tracking.",
+  "frontend/src/components/EditAppModal.tsx": "Admin-only modal for editing existing app details including price in PKR, with optional file replacement and progress tracking.",
+  "frontend/src/components/AppCard.tsx": "Card component displaying app information with price, payment status badges (purchased/pending/rejected), conditional \"Buy & Download\" or \"Download\" button based on payment status using enum comparisons, and admin controls (edit/delete).",
+  "frontend/src/pages/HomePage.tsx": "Main page with hero section, search functionality, and responsive grid layout for app listings with mobile-first design, all displayed over the global background.",
+  "frontend/src/index.css": "Global styles with OKLCH color system optimized for purple/violet theme with proper Urdu/Hindi text support, and global background image utilities with fixed positioning and dark overlay (opacity 0.4 in light mode, 0.6 in dark mode) for readability across all pages.",
+  "frontend/src/components/StripeSetupModal.tsx": "Admin modal for configuring Stripe payment system with secret key and allowed countries input, specifically configured for PKR payments.",
+  "frontend/src/components/PaymentModal.tsx": "Enhanced payment modal supporting multiple payment methods (Stripe, JazzCash, EasyPaisa) with payment method selection, manual payment instructions display, confirmation file upload with progress tracking, and appropriate UI flows for each payment type.",
+  "frontend/src/pages/PaymentSuccess.tsx": "Success page displayed after successful Stripe payment with auto-redirect to home, showing bilingual confirmation message in Urdu and English, rendered over the global background with overlay.",
+  "frontend/src/pages/PaymentFailure.tsx": "Failure page displayed when payment is cancelled or fails, with options to return home or try again, showing bilingual message in Urdu and English, rendered over the global background with overlay.",
+  "frontend/src/components/AdminSettingsModal.tsx": "Modal component for admin to configure JazzCash and EasyPaisa account numbers for receiving manual payments, with form validation and save functionality.",
+  "frontend/src/components/PaymentVerificationModal.tsx": "Admin-only modal displaying pending payment confirmations with image preview, approve/reject actions using enum-based status updates, and real-time updates for payment verification workflow.",
+  "frontend/src/hooks/useActor.ts": "Hook for initializing and managing the backend actor with proper identity handling, removed non-existent admin token initialization call that was causing authentication failures.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Internet Identity authentication provider with improved login flow that handles already-authenticated users gracefully without throwing errors, and proper async error handling in clear function."
+}

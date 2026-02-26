@@ -1,0 +1,43 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix user profile display and improve app visibility",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Display logged-in user's name prominently in the Header component after profile setup",
+      "acceptanceCriteria": [
+        "After logging in and completing profile setup, the user's display name appears visibly in the header.",
+        "The name persists across page refreshes as long as the session is active.",
+        "If the user is not logged in, no name is shown and only the login button appears."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Add useGetCallerUserProfile hook call to fetch the current user's profile. Display the user's name next to the logout button when authenticated and profile exists. Show the name in a visible location (e.g., text element styled with appropriate padding and font weight) between the action buttons and the LoginButton. Ensure the name only appears when isAuthenticated is true and userProfile is not null."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Ensure profile is immediately reflected in the UI after ProfileSetupModal submission without page reload",
+      "acceptanceCriteria": [
+        "Immediately after profile setup is completed, the user's name appears in the header.",
+        "No manual page reload is required to see the updated profile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "modify",
+          "description": "After successful profile save via useSaveCallerUserProfile mutation, ensure the query cache is properly invalidated so that the Header component's useGetCallerUserProfile hook immediately refetches and displays the new profile. Verify that onSuccess callback in the mutation properly triggers UI updates. The modal should close only after the profile data has been successfully saved and cache invalidated."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Review and ensure the useSaveCallerUserProfile mutation includes proper onSuccess handling that invalidates the 'currentUserProfile' query key, forcing an immediate refetch in all components using useGetCallerUserProfile. Verify that the invalidation happens before the modal closes to prevent any race conditions."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "User wants a new app created. The user mentioned a 'user not show' issue and wants an app built. Details are unclear but the user has confirmed they want something created.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-after-a-user-logs-in-via-internet-identity-and-completes-profile-setup-display-the-logged-in-user-s-name-profile-prominently-in-the-header-component-e-g-next-to-the-logout-button-so-the-user-can-confirm-they-are-recognized-by-the-app",
+      "title": "After a user logs in via Internet Identity and completes profile setup, display the logged-in user's name/profile prominently in the Header component (e.g., next to the logout button), so the user can confirm they are recognized by the app.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-that-when-a-user-logs-in-for-the-first-time-and-submits-the-profilesetupmodal-their-profile-is-immediately-reflected-in-the-ui-without-requiring-a-page-reload",
+      "title": "Ensure that when a user logs in for the first time and submits the ProfileSetupModal, their profile is immediately reflected in the UI without requiring a page reload.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a new app (type/details unclear, user confirmed 'Create')",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Verify and fix the backend user profile query so that after a profile is created via setUserProfile (or equivalent), the subsequent getMyProfile (or equivalent) call returns the correct user data reliably.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "App Bazaar",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
